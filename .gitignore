@@ -1,0 +1,15 @@
+.tools/
+.local/
+tmp/
+outputs/
+*.pdf
+*.log
+.env*
+!.env.example
+node_modules/
+dist/
+target/
+.idea/
+.vscode/
+*.iml
+*.tsbuildinfo
