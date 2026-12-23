@@ -25,14 +25,14 @@ class Catalog {
   }
 
   record Unit(
-      long id,
+      Long id,
       @NotBlank @Size(max = 16) String symbol,
       @Pattern(regexp = "MASS|VOLUME|COUNT") @NotNull String dimension,
       BigDecimal factor,
       boolean active) {}
 
   record Food(
-      long id,
+      Long id,
       @NotBlank @Size(max = 100) String name,
       @NotBlank @Size(max = 60) String category,
       long baseUnitId,
@@ -43,7 +43,7 @@ class Catalog {
   record Portion(long foodId, BigDecimal qty) {}
 
   record Recipe(
-      long id,
+      Long id,
       @NotBlank @Size(max = 120) String name,
       @Positive int servings,
       @NotBlank @Size(max = 5000) String steps,
