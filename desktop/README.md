@@ -41,4 +41,4 @@ Khi bấm đăng nhập, signIn đọc hai ô nhập. App.task chạy yêu cầu
 
 Đóng bản desktop trước khi chạy. Thêm `-Check` cuối lệnh build để mở cửa sổ kiểm thử tự động [FxCheck](src/test/java/vn/bepnha/desktop/FxCheck.java). Bài thử tạo tài khoản và dữ liệu mẫu trong MySQL cục bộ, cần danh mục mặc định. Khi chạy thành công sẽ in `PASS FX`. Ảnh từng bước nằm ở desktop/target/fx-*.png và sẽ được tạo lại khi kiểm thử.
 
-FxCheck chạy ba luồng. E01 mua theo thực đơn rồi ghi dùng, E02 mua thủ công và đọc nhắc hạn, E03 quản trị công thức thử. E03 cần tài khoản quản trị cục bộ khớp cấu hình trong .local. Chỉ thao tác trên dữ liệu thử. Xem [hướng dẫn D4](../README.md#tự-kiểm-tra) để chạy thêm JUnit và API. Nếu nguồn gợi ý hiển thị là nội bộ thì kết quả do bộ xếp hạng dự phòng tạo ra.
+FxCheck chạy ba luồng. E01 mua theo thực đơn rồi ghi dùng, E02 mua thủ công và đọc nhắc hạn, E03 quản trị công thức thử. E03 cần tài khoản quản trị cục bộ khớp cấu hình trong .local. Chỉ thao tác trên dữ liệu thử. Kiểm thử D4 mở rộng được lưu riêng trong kho mã đầy đủ. Nếu nguồn gợi ý hiển thị là nội bộ thì kết quả do bộ xếp hạng dự phòng tạo ra.

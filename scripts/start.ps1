@@ -14,17 +14,11 @@ if(Get-NetTCPConnection -State Listen -LocalPort 8080 -ErrorAction SilentlyConti
  }else{throw 'Port 8080 in use'}
 }
 if($Build -or !(Test-Path $jar)){
- Push-Location frontend
- try {
-  if(!(Test-Path node_modules)){npm.cmd ci --no-audit --no-fund; if($LASTEXITCODE){throw 'npm ci failed'}}
-  npm.cmd run build
-  if($LASTEXITCODE){throw 'Frontend build failed'}
- }finally{Pop-Location}
  $maven=Get-Command mvn.cmd -ErrorAction SilentlyContinue
  if($maven){$mvn=$maven.Source}
  else{$mvn=(Get-ChildItem "$HOME/.m2/wrapper/dists" -Recurse -Filter mvn.cmd|Select-Object -First 1).FullName}
  if(!$mvn){throw 'Maven 3.9+ is required.'}
- & $mvn -B -ntp -f backend/pom.xml package
+ & $mvn -B -ntp -f backend/pom.xml clean package
  if($LASTEXITCODE){throw 'Maven build failed'}
 }
 $p=Start-BepBackend -KeyPath (Join-Path $local 'gemini.dpapi') -JarPath $jar
@@ -32,8 +26,8 @@ $p.Id | Set-Content .local/server.pid
 for($i=0;$i -lt 45;$i++){
  if($p.HasExited){throw 'Check .local/server.log and .local/server.err'}
  try{
-  $result=Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:8080/' -TimeoutSec 2
-  if($result.StatusCode -eq 200){Write-Host 'Bep Nha: http://127.0.0.1:8080';return}
+  $result=Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:8080/ready.txt' -TimeoutSec 2
+  if($result.StatusCode -eq 200){Write-Host 'Bep Nha API ready: http://127.0.0.1:8080/api/v1';return}
  }catch{}
  Start-Sleep -Seconds 1
 }

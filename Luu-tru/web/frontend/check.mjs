@@ -20,7 +20,7 @@ async function see(name) {
   );
 }
 try {
-  await p.goto("http://127.0.0.1:8080/");
+  await p.goto(process.env.WEB_URL || "http://127.0.0.1:5173/");
   await see("welcome");
   await button("Đăng ký ngay");
   await p

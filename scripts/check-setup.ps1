@@ -12,7 +12,7 @@ foreach ($pattern in 'jdk-21*','mysql-8.4*') {
         Test-BepSetupItem "$pattern/bin/$bin.exe" ($dir -and (Test-Path -LiteralPath "$($dir.FullName)/bin/$bin.exe" -PathType Leaf))
     }
 }
-foreach ($cmd in 'node.exe','npm.cmd','powershell.exe') {
+foreach ($cmd in 'powershell.exe') {
     Test-BepSetupItem $cmd (Get-Command $cmd -ErrorAction SilentlyContinue)
 }
 $maven = Get-Command mvn.cmd -ErrorAction SilentlyContinue
@@ -20,7 +20,7 @@ if (!$maven) {
     $maven = Get-ChildItem "$HOME/.m2/wrapper/dists" -Recurse -Filter mvn.cmd -ErrorAction SilentlyContinue | Select-Object -First 1
 }
 Test-BepSetupItem 'Maven (mvn.cmd)' $maven
-foreach ($file in 'frontend/package-lock.json','backend/pom.xml','desktop/pom.xml','scripts/local.ps1','scripts/start.ps1','scripts/gemini.ps1','scripts/build-desktop.ps1','Mo-Bep-Nha-Desktop.cmd','Cau-Hinh-Gemini.cmd','backend/src/main/resources/db/migration/V1__schema.sql','backend/src/main/resources/db/migration/V2__vietnamese_recipes.sql') {
+foreach ($file in 'backend/pom.xml','desktop/pom.xml','scripts/local.ps1','scripts/start.ps1','scripts/gemini.ps1','scripts/build-desktop.ps1','Mo-Bep-Nha-Desktop.cmd','Cau-Hinh-Gemini.cmd','backend/src/main/resources/static/ready.txt','backend/src/main/resources/db/migration/V1__schema.sql','backend/src/main/resources/db/migration/V2__vietnamese_recipes.sql') {
     Test-BepSetupItem $file (Test-Path -LiteralPath "$root/$file" -PathType Leaf)
 }
 $migration = 'backend/src/main/resources/db/migration/V3__personal_recipes.sql'
@@ -29,5 +29,5 @@ $ports = [System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperti
 foreach ($port in 8080,33316) {
     if ($ports -contains $port) { Write-Warning "Port $port in use. Check the running service before starting." }
 }
-if ($missing.Count) { Write-Host 'See docs/D5.md'; exit 1 }
-Write-Host 'Setup files found. Verify versions and build as described in docs/D5.md.'
+if ($missing.Count) { Write-Host 'See README.md'; exit 1 }
+Write-Host 'Setup files found. Verify versions and build as described in README.md.'
