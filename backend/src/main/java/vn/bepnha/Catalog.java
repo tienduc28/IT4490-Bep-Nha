@@ -110,7 +110,7 @@ class Catalog {
       @RequestParam(defaultValue = "") String q, @RequestParam(required = false) Long foodId) {
     return db
         .query(
-            "select * from recipe order by id",
+            "select * from recipe where owner_id is null or owner_id=? order by id",
             (r, i) ->
                 new Recipe(
                     r.getLong("id"),
@@ -125,7 +125,8 @@ class Catalog {
                         "select * from ingredient where recipe_id=? order by id",
                         (p, j) -> new Portion(p.getLong("food_id"), p.getBigDecimal("qty")),
                         r.getLong("id")),
-                    r.getBoolean("published")))
+                    r.getBoolean("published")),
+            Security.uid())
         .stream()
         .filter(
             x ->
@@ -249,6 +250,10 @@ class Catalog {
 
   @PutMapping("/admin/recipes/{id}")
   Object saveRecipe(@PathVariable long id, @Valid @RequestBody Recipe r) {
+    return storeRecipe(id, r, null);
+  }
+
+  Object storeRecipe(long id, Recipe r, Long owner) {
     return s.write(
         r,
         () -> {
@@ -256,11 +261,11 @@ class Catalog {
           if (id == 0)
             saved =
                 s.insert(
-                    "insert into recipe(name,servings,steps,published) values (?,?,?,?)",
+                    "insert into recipe(name,servings,steps,published,owner_id) values (?,?,?,?,?)",
                     r.name(),
                     r.servings(),
                     r.steps(),
-                    r.published());
+                    r.published(), owner);
           else {
             var old = recipe(id);
             if (s.count("select count(*) from meal where recipe_id=?", id) > 0)
@@ -316,6 +321,7 @@ class Catalog {
               };
           if (type.equals("foods")) db.update("delete from food_alias where food_id=?", id);
           if (type.equals("recipes")) {
+            recipe(id);
             db.update("delete from ingredient where recipe_id=?", id);
             db.update("delete from recipe_tag where recipe_id=?", id);
           }

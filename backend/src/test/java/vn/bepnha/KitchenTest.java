@@ -79,6 +79,70 @@ class KitchenTest {
   }
 
   @Test
+  void noMeals() {
+    assertTrue(calc.calculate(List.of(), List.of(lot(5, 2)), day, Set.of()).isEmpty());
+  }
+
+  @Test
+  void sumUsableLots() {
+    var stock =
+        List.of(
+            lot(1, 0),
+            new Inventory.Lot(2, 1, BigDecimal.valueOf(2), day.plusDays(4), "Tủ", 1),
+            new Inventory.Lot(3, 2, BigDecimal.TEN, day, "Tủ", 1));
+    var n = calc.calculate(List.of(new Serving(recipe(4), 2)), stock, day, Set.of(1L)).getFirst();
+    assertEquals(3, n.available().intValueExact());
+    assertEquals(1, n.missing().intValueExact());
+  }
+
+  @Test
+  void fractionalMass() {
+    var n = calc.calculate(List.of(new Serving(recipe(3), 1)), List.of(), day, Set.of()).getFirst();
+    assertEquals(0, new BigDecimal("1.500").compareTo(n.required()));
+  }
+
+  @Test
+  void noCandidateSkipsAi() {
+    var ai = mock(GeminiAdapter.class);
+    var result = new Recommendations(null, ai, new LocalRanker()).rank(List.of(), Map.of());
+    verifyNoInteractions(ai);
+    assertEquals("LOCAL", result.source());
+    assertTrue(result.picks().isEmpty());
+  }
+
+  @Test
+  void rankByExpiryThenShortageThenId() {
+    var options =
+        List.of(
+            new Candidate(4, "D", 0, 0, List.of()),
+            new Candidate(3, "C", 1, 2, List.of()),
+            new Candidate(2, "B", 1, 1, List.of()),
+            new Candidate(1, "A", 1, 1, List.of()));
+    assertEquals(List.of(1L, 2L, 3L, 4L), new LocalRanker().rank(options));
+  }
+
+  @Test
+  void malformedResponseFallsBack() throws Exception {
+    var ai = mock(GeminiAdapter.class);
+    var options = List.of(new Candidate(1, "A", 0, 0, List.of()));
+    var valid = new Pick(1, "A", List.of());
+    when(ai.rank(options)).thenThrow(new java.io.IOException("invalid response"));
+    var result = new Recommendations(null, ai, new LocalRanker()).rank(options, Map.of(1L, valid));
+    assertEquals("LOCAL", result.source());
+    assertEquals(List.of(valid), result.picks());
+  }
+
+  @Test
+  void unpublishedNeverRecommended() {
+    var r = recipe(2);
+    var draft =
+        new Catalog.Recipe(
+            r.id(), r.name(), r.servings(), r.steps(), r.tags(), r.ingredients(), false);
+    assertFalse(
+        Recommendations.eligible(draft, new Query(day, 2, List.of(), List.of()), Set.of(1L)));
+  }
+
+  @Test
   void fallbackAndValidate() throws Exception {
     var ai = mock(GeminiAdapter.class);
     var facade = new Recommendations(null, ai, new LocalRanker());

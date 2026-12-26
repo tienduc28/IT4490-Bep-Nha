@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.shape.*?>
+<HBox xmlns:fx="http://javafx.com/fxml/1">
+ <VBox styleClass="forest" prefWidth="450" alignment="CENTER_LEFT" spacing="18" style="-fx-padding:52;">
+  <Label text="Bếp Nhà" styleClass="logo"/>
+  <Region VBox.vgrow="ALWAYS"/>
+  <Pane prefHeight="196" maxHeight="196" prefWidth="320">
+    <Circle centerX="152" centerY="98" radius="96" fill="#337560"/>
+    <SVGPath fill="#a4ce85" content="M 148 120 Q 66 133 56 33 Q 139 33 148 120 M 151 124 Q 118 38 186 17 Q 213 89 151 124"/>
+    <Circle centerX="200" centerY="100" radius="43" fill="#f78458"/>
+    <SVGPath fill="#a4ce85" content="M 200 67 l -22 -19 21 8 7 -20 3 21 20 -6 -20 17 Z"/>
+    <SVGPath fill="#f9e5b1" content="M 40 104 H 266 Q 251 181 153 181 Q 55 181 40 104"/>
+    <SVGPath fill="#ecb96a" content="M 40 104 H 266 L 263 116 H 43 Z M 109 174 H 197 V 184 H 109 Z"/>
+  </Pane>
+  <Label text="Tủ lạnh gọn,&#10;bữa cơm ngon." styleClass="hero"/>
+  <Label text="Lên thực đơn từ những gì đang có và chỉ mua thêm những gì còn thiếu." wrapText="true" styleClass="light"/>
+  <Region VBox.vgrow="ALWAYS"/>
+ </VBox>
+ <StackPane HBox.hgrow="ALWAYS">
+  <VBox maxWidth="376" maxHeight="-Infinity" spacing="12">
+   <Label fx:id="title" text="Chào bạn trở lại" styleClass="title"/>
+   <Label fx:id="help" text="Đăng nhập để mở căn bếp của bạn." styleClass="muted"/>
+   <Region prefHeight="12"/>
+   <Label text="Email" styleClass="strong"/>
+   <TextField fx:id="email" promptText="ban@example.com"/>
+   <Label text="Mật khẩu" styleClass="strong"/>
+   <PasswordField fx:id="password" promptText="Nhập mật khẩu"/>
+   <Label fx:id="error" styleClass="danger" wrapText="true" minHeight="24"/>
+   <Button fx:id="submit" styleClass="primary" text="Đăng nhập" onAction="#signIn" defaultButton="true" maxWidth="Infinity"/>
+   <Button fx:id="toggle" text="Chưa có tài khoản?  Đăng ký ngay" onAction="#switchMode" maxWidth="Infinity" styleClass="plain"/>
+  </VBox>
+ </StackPane>
+</HBox>

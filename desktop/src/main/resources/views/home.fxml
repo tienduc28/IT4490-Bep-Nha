@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.shape.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1">
+ <left><VBox prefWidth="205" minWidth="205" maxWidth="205" styleClass="forest" spacing="10" style="-fx-padding:32 16;">
+  <Label text="Bếp Nhà" styleClass="logo" style="-fx-padding:0 12 30 12;"/>
+  <VBox fx:id="nav" spacing="8"/>
+  <Region VBox.vgrow="ALWAYS"/>
+  <Label fx:id="account" styleClass="light" maxWidth="172"/>
+  <Button text="Đăng xuất" onAction="#logout" styleClass="nav" maxWidth="Infinity"/>
+ </VBox></left>
+ <center><VBox spacing="14" style="-fx-padding:26 28 16 28;">
+  <HBox alignment="CENTER_LEFT" spacing="12"><Label fx:id="heading" styleClass="title"/><Region HBox.hgrow="ALWAYS"/><DatePicker fx:id="date" editable="false" prefWidth="164"/><Button text="Tải lại" onAction="#reload"/></HBox>
+  <HBox fx:id="tools" spacing="8" alignment="CENTER_LEFT"/>
+  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"><content><VBox fx:id="rows" spacing="10" style="-fx-padding:2 10 12 0;"/></content></ScrollPane>
+  <Label fx:id="status" styleClass="muted" wrapText="true"/>
+ </VBox></center>
+</BorderPane>

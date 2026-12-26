@@ -1,11 +1,13 @@
-param([switch]$Build)
+param([switch]$Build, [switch]$Restart)
 . "$PSScriptRoot/local.ps1"
+. "$PSScriptRoot/gemini.ps1"
 $jar="backend/target/bep-nha-0.1.0.jar"
 if(Get-NetTCPConnection -State Listen -LocalPort 8080 -ErrorAction SilentlyContinue){
  if(Test-Path .local/server.pid){
   $pid0=[int](Get-Content .local/server.pid)
-  if((Get-CimInstance Win32_Process -Filter "ProcessId=$pid0").CommandLine -like "*$jar*"){
-   if(!$Build){Write-Host "Bep Nha already running: http://127.0.0.1:8080";return}
+  $app=Get-CimInstance Win32_Process -Filter "ProcessId=$pid0"
+  if($app.CommandLine -like "*$jar*" -and $app.ExecutablePath -eq "$env:JAVA_HOME\bin\java.exe" -and (Get-NetTCPConnection -State Listen -LocalPort 8080).OwningProcess -contains $pid0){
+   if(!$Build -and !$Restart){Write-Host "Bep Nha already running: http://127.0.0.1:8080";return}
    Stop-Process -Id $pid0
    Start-Sleep -Seconds 1
   }else{throw 'Port 8080 in use'}
@@ -25,7 +27,7 @@ if($Build -or !(Test-Path $jar)){
  & $mvn -B -ntp -f backend/pom.xml package
  if($LASTEXITCODE){throw 'Maven build failed'}
 }
-$p=Start-Process -WindowStyle Hidden -FilePath "$env:JAVA_HOME/bin/java.exe" -ArgumentList '-jar',$jar -PassThru -RedirectStandardOutput .local/server.log -RedirectStandardError .local/server.err
+$p=Start-BepBackend -KeyPath (Join-Path $local 'gemini.dpapi') -JarPath $jar
 $p.Id | Set-Content .local/server.pid
 for($i=0;$i -lt 45;$i++){
  if($p.HasExited){throw 'Check .local/server.log and .local/server.err'}

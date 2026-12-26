@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.shape.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" styleClass="forest" alignment="CENTER" spacing="22">
+ <Label text="Bếp Nhà" styleClass="hero"/><Label text="Đang mở căn bếp của bạn…" styleClass="light"/>
+</VBox>

@@ -1,0 +1,30 @@
+.root { -fx-font-family:"Segoe UI"; -fx-font-size:14px; -fx-background-color:#f6f7f1; -fx-accent:#19664c; -fx-focus-color:#3c916c; -fx-faint-focus-color:transparent; }
+.label { -fx-text-fill:#18382e; }
+.forest { -fx-background-color:#154d3d; }
+.logo,.hero { -fx-font-size:29px; -fx-font-weight:bold; -fx-text-fill:#fff8df; }
+.hero { -fx-font-size:38px; }
+.light { -fx-text-fill:#d3e7d9; -fx-font-size:15px; }
+.title { -fx-font-size:29px; -fx-font-weight:bold; }
+.strong { -fx-font-weight:bold; -fx-font-size:15px; }
+.muted { -fx-text-fill:#567166; }
+.danger { -fx-text-fill:#a83624; }
+.button,.combo-box,.date-picker,.text-input { -fx-background-color:white; -fx-background-radius:9; -fx-border-radius:9; -fx-border-color:#d5e0d8; -fx-padding:9 12; }
+.combo-box,.date-picker { -fx-padding:3; }
+.date-picker .text-field,.date-picker .arrow-button { -fx-background-color:transparent; -fx-border-color:transparent; -fx-padding:5; }
+.text-input:focused,.combo-box:focused,.button:focused { -fx-border-color:#63ae89; }
+.button { -fx-text-fill:#185c44; -fx-font-weight:bold; -fx-cursor:hand; }
+.plain,.nav { -fx-background-color:transparent; -fx-border-color:transparent; }
+.button:hover { -fx-background-color:#dfefe5; }
+.button.primary { -fx-background-color:#19664c; -fx-text-fill:white; -fx-border-color:transparent; }
+.button.primary:hover { -fx-background-color:#114532; }
+.nav { -fx-alignment:center-left; -fx-text-fill:#ecf4e8; -fx-font-size:16px; -fx-padding:12 14; }
+.nav:hover,.nav.active { -fx-background-color:#31725a; }
+.card,.notice { -fx-padding:16; -fx-background-color:white; -fx-background-radius:14; -fx-border-radius:14; -fx-border-color:#e4e9df; }
+.notice { -fx-background-color:#e3efdd; -fx-border-color:transparent; }
+.warn { -fx-background-color:#fff0cf; -fx-text-fill:#925115; -fx-padding:6 10; -fx-background-radius:12; }
+.scroll-pane,.scroll-pane > .viewport { -fx-background-color:transparent; -fx-background-insets:0; }
+.scroll-bar:vertical { -fx-background-color:transparent; -fx-pref-width:10; }
+.scroll-bar .thumb { -fx-background-color:#bfcec1; }
+.dialog-pane { -fx-padding:12; }
+.dialog-pane .header-panel { -fx-background-color:transparent; }
+.dialog-pane .header-panel .label { -fx-font-size:20px; -fx-font-weight:bold; }
