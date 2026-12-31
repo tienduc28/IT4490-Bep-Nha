@@ -1,34 +1,26 @@
 # Bếp Nhà · IT4490
 
-Ứng dụng đi chợ trên Windows. JavaFX gọi Spring Boot tại 127.0.0.1:8080. Máy chủ sử dụng MySQL riêng tại 127.0.0.1:33316. Bản desktop chỉ cần Java, Maven và MySQL.
+**Trần Tiến Đức · 20204643** · Đồ án cá nhân, học kỳ 20261
 
-## Mở ứng dụng
+Ứng dụng JavaFX quản lý thực phẩm theo lô, lập thực đơn và tính lượng cần mua. Máy chủ Spring Boot và MySQL chạy trên cùng máy Windows x64. Không cần IDE, Docker, Node.js, tài khoản có sẵn hoặc Gemini để thử luồng chính.
 
-Trên máy đã cài đặt, nhấp đúp **Mo-Bep-Nha-Desktop.cmd**. Đợi màn hình đăng nhập rồi dùng tài khoản hiện có hoặc chọn **Đăng ký ngay**. Nếu muốn chạy từ IntelliJ IDEA, mở desktop/pom.xml, chọn JDK 21 và chạy [Launcher.java](desktop/src/main/java/vn/bepnha/desktop/Launcher.java).
+## Từ GitHub đến lần chạy đầu
 
-## Cài trên máy mới
+1. Cài [Microsoft Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe). Khởi động lại nếu được yêu cầu.
+2. Chọn **Code → Download ZIP** trên [GitHub](https://github.com/tienduc28/IT4490-Bep-Nha). Trong Properties của ZIP, chọn Unblock nếu có rồi giải nén. Đặt thư mục chứa README.md ở đường dẫn ngắn, có quyền ghi, không dấu và không khoảng trắng, ví dụ C:\BepNha.
+3. Mở PowerShell trong thư mục này và chạy `mkdir .tools`. Tải ba bản ZIP dưới đây và giải nén từng thư mục phiên bản trực tiếp vào `.tools`. Dấu * là phần phiên bản còn lại.
 
-Giải nén dự án vào đường dẫn ngắn không có khoảng trắng, ví dụ E:\IT4490. Tạo thư mục .tools ở gốc và giải nén JDK 21 cùng MySQL Community Server 8.4 bản ZIP cho Windows 64 bit. Kiểm tra cấu trúc sau, mỗi dấu * là phần còn lại của tên phiên bản.
+| Công cụ | Chọn bản tải | Đường dẫn cần có |
+|---|---|---|
+| [Temurin JDK 21](https://adoptium.net/temurin/releases/?version=21) | Windows x64 JDK, ZIP | `.tools/jdk-21*/bin/javac.exe` |
+| [Apache Maven](https://maven.apache.org/download.cgi) | 3.9.x Binary zip archive | `.tools/apache-maven-3.9*/bin/mvn.cmd` |
+| [MySQL Community Server](https://dev.mysql.com/downloads/mysql/8.4.html) | 8.4 LTS Windows x86 64-bit ZIP Archive | `.tools/mysql-8.4*/bin/mysqld.exe` |
 
-```text
-.tools/jdk-21*/bin/java.exe
-.tools/jdk-21*/bin/javaw.exe
-.tools/jdk-21*/bin/javac.exe
-.tools/mysql-8.4*/bin/mysqld.exe
-.tools/mysql-8.4*/bin/mysql.exe
-.tools/mysql-8.4*/bin/mysqladmin.exe
-```
+4. Kiểm tra cổng 8080 và 33316 đang trống. Nhấp đúp **Cai-Dat-Bep-Nha.cmd**. Giữ kết nối mạng để Maven tải thư viện. Script tự đặt PATH và JAVA_HOME cho phiên này, biên dịch JavaFX, tạo MySQL riêng và chạy Spring Boot. Flyway tự tạo bảng, 16 thực phẩm và 8 công thức. Không nhập SQL thủ công.
+5. Kiểm tra [ready.txt](http://127.0.0.1:8080/ready.txt) trả về BepNha. Trên JavaFX chọn **Đăng ký ngay**, dùng demo20204643@example.com và tự đặt mật khẩu mới (gợi ý 12–32 ký tự ASCII). Tủ lạnh mới sẽ trống. Tìm **Sinh tố chuối** trong Món ăn.
+6. Quản trị viên dùng admin@bepnha.local. Người cài đặt mở tệp .local/config.json tại máy mới và dùng trường admin. Mỗi máy tự sinh thông tin riêng. Giữ kín toàn bộ tệp này.
 
-Cài Maven 3.9, thêm thư mục bin vào PATH và đặt JAVA_HOME trỏ đến JDK 21. Lần đầu cần mạng để tải thư viện. Mở PowerShell tại thư mục chứa README.md, chạy lần lượt các lệnh sau. Dừng để kiểm tra nếu bước nào báo lỗi.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\check-setup.ps1
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\start.ps1 -Build
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\build-desktop.ps1
-.\Mo-Bep-Nha-Desktop.cmd
-```
-
-Flyway tự tạo cấu trúc và nạp 16 thực phẩm, 8 công thức chung cho cơ sở dữ liệu mới. Tủ lạnh của tài khoản mới sẽ trống. Vào **Món ăn** và tìm **Sinh tố chuối** để kiểm tra danh mục. Truy cập http://127.0.0.1:8080/ready.txt để kiểm tra máy chủ, kết quả mong đợi là BepNha.
+Lần sau mở **Mo-Bep-Nha-Desktop.cmd**. Nếu thấy MISSING, kiểm tra có bị lồng thêm thư mục khi giải nén hay không. Nếu cổng bận, xác định dịch vụ đang dùng cổng trước khi chạy. Nếu Maven báo lỗi, kiểm tra mạng và chạy lại Cai-Dat-Bep-Nha.cmd.
 
 ## Dùng thử
 
@@ -41,8 +33,8 @@ Mỗi lần gọi Gemini có thể dùng hạn mức. Khi sáng tạo, dịch v�
 
 ## Bảo trì
 
-- [desktop](desktop/README.md) chứa giao diện. Sau khi sửa, đóng cửa sổ rồi chạy lại lệnh build-desktop.ps1. Lệnh này tạo lại desktop/target.
-- [backend](backend/src/main/java/vn/bepnha) chứa nghiệp vụ. Sau khi sửa, chạy lại start.ps1 -Build. Máy chủ khởi động lại và backend/target được tạo lại.
+- [desktop](desktop/README.md) chứa giao diện. Sau khi sửa, đóng cửa sổ và chạy lại Cai-Dat-Bep-Nha.cmd. Lệnh này tạo lại desktop/target.
+- [backend](backend/src/main/java/vn/bepnha) chứa nghiệp vụ. Sau khi sửa, chạy lại Cai-Dat-Bep-Nha.cmd. Máy chủ khởi động lại và backend/target được tạo lại.
 - Các tệp điều khiển trong [scripts](scripts) tự chuẩn bị cấu hình. Đóng JavaFX vẫn giữ dịch vụ nền. Để dừng cả hai, chạy lệnh PowerShell sau.
 
 ```powershell
@@ -50,3 +42,4 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\stop.ps1
 ```
 
 Giữ .local/db và .local/config.json cùng nhau. Không đưa .local, nhật ký hay khóa cá nhân vào Git hoặc gói nộp. Nếu không mở được cửa sổ, kiểm tra .tools/desktop-start.log, .local/server.log và .local/mysql.log.
+
