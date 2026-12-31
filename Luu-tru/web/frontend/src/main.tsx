@@ -125,8 +125,8 @@ function Login({
                 required
                 name="password"
                 type={show ? "text" : "password"}
-                minLength={create ? 12 : 1}
-                placeholder={create ? "Ít nhất 12 ký tự" : "Nhập mật khẩu"}
+                minLength={create ? 6 : 1}
+                placeholder={create ? "Ít nhất 6 ký tự" : "Nhập mật khẩu"}
                 autoComplete={create ? "new-password" : "current-password"}
               />
               <button

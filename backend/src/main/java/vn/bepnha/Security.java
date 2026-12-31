@@ -33,6 +33,8 @@ import org.springframework.web.bind.annotation.*;
 @SpringBootApplication
 @EnableScheduling
 public class Security {
+  static final int MIN_PASSWORD_LENGTH = 6;
+
   public static void main(String[] args) {
     SpringApplication.run(Security.class, args);
   }
@@ -47,7 +49,7 @@ public class Security {
     return args -> {
       String pass = System.getenv("ADMIN_PASSWORD");
       String mail = System.getenv().getOrDefault("ADMIN_EMAIL", "admin@bepnha.local").toLowerCase();
-      if (pass != null && pass.length() >= 12 && users.findByEmail(mail).isEmpty())
+      if (pass != null && pass.length() >= MIN_PASSWORD_LENGTH && users.findByEmail(mail).isEmpty())
         users.save(new Account(mail, encoder.encode(pass), "ADMIN"));
     };
   }
@@ -158,9 +160,9 @@ class LoginController {
   @ResponseStatus(HttpStatus.CREATED)
   Object register(@Valid @RequestBody Login l) {
     need(
-        l.password().length() >= 12
+        l.password().length() >= Security.MIN_PASSWORD_LENGTH
             && l.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= 72,
-        "Mật khẩu cần ít nhất 12 ký tự, tối đa 72 byte.");
+        "Mật khẩu cần ít nhất " + Security.MIN_PASSWORD_LENGTH + " ký tự, tối đa 72 byte.");
     return profile(
         users.save(
             new Account(

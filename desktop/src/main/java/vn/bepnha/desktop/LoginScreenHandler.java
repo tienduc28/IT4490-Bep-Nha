@@ -21,7 +21,7 @@ final class LoginScreenHandler {
     title.setText(create ? "Tạo tài khoản" : "Chào bạn trở lại");
     submit.setText(create ? "Tạo tài khoản" : "Đăng nhập");
     help.setText(
-        create ? "Mật khẩu từ 12 ký tự, tối đa 72 byte." : "Đăng nhập để mở căn bếp của bạn.");
+        create ? "Mật khẩu từ 6 ký tự, tối đa 72 byte." : "Đăng nhập để mở căn bếp của bạn.");
     toggle.setText(create ? "Đã có tài khoản?  Đăng nhập" : "Chưa có tài khoản?  Đăng ký ngay");
     error.setText("");
     password.clear();
@@ -31,8 +31,8 @@ final class LoginScreenHandler {
   void signIn() {
     var mail = email.getText().strip();
     var pass = password.getText();
-    if (mail.isBlank() || pass.isEmpty() || create && pass.length() < 12) {
-      error.setText("Nhập email và mật khẩu" + (create ? " ít nhất 12 ký tự." : "."));
+    if (mail.isBlank() || pass.isEmpty() || create && pass.length() < 6) {
+      error.setText("Nhập email và mật khẩu" + (create ? " ít nhất 6 ký tự." : "."));
       return;
     }
     error.setText("Đang kết nối…");
